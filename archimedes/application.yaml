@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: archimedes
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: thales
+              uri: lb://thales
+              predicates:
+                - Path=/api/thales/**
+
+            - id: pope
+              uri: lb://pope
+              predicates:
+                - Path=/api/pope/**
+
+            - id: benjamin
+              uri: lb://benjamin
+              predicates:
+                - Path=/api/benjamin/**
+
+  config:
+    import: configserver:http://thales
+eureka:
+  client:
+    service-url:
+      defaultZone: http://thales/eureka/
+
